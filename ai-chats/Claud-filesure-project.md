@@ -283,3 +283,431 @@ Aim to deploy tonight and submit by tomorrow evening, well before 11:59 pm.
 
 Filesure search
 ZIP
+
+How to put the project on GitHub (step-by-step)
+A. Create a new public repository on GitHub
+
+Go to github.com/new
+Repository name: filesure-search (or any name you like)
+Description: Company search take-home project for FileSure
+Set visibility to Public
+Do not check “Add a README”
+Click Create repository
+
+B. Push your local project to GitHub
+Open terminal inside your filesure-search folder and run these commands one by one:
+Bash
+
+git init
+git add .
+git commit -m "Company search - FileSure take-home project"
+git branch -M main
+git remote add origin https://github.com/YOUR_USERNAME/filesure-search.git
+git push -u origin main
+
+Replace YOUR_USERNAME with your actual GitHub username.
+If it asks for login:
+
+Use a Personal Access Token (GitHub → Settings → Developer settings → Personal access tokens)
+Next steps (recommended order)
+Make sure ai-chats/ folder is inside the project and contains all your .md chat files.
+Push to GitHub (commands above).
+Go to vercel.com → Import the GitHub repository → Deploy.
+Test the live link on phone + desktop (private window).
+Record the 5–10 min video.
+Submit everything on the FileSure “Send your work” page before 11:59 pm today.
+
+i did A now tell me what should i do next
+
+Next, push your code. The deadline is tonight at 11:59 pm, so get it online first and polish afterwards.
+
+1. Open the right folder. In VS Code, open filesure-search (the folder that contains package.json), then open Terminal → New Terminal.
+
+2. Check that it works.
+
+bash
+npm install
+npm test
+npm run build
+
+If any of these shows an error, stop and paste it here.
+
+3. Push to GitHub. Run these one line at a time, using your username:
+
+bash
+git init
+git add .
+git commit -m "Company search"
+git branch -M main
+git remote add origin https://github.com/YOUR_USERNAME/filesure-search.git
+git push -u origin main
+If git isn't recognised, install it from git-scm.com and reopen VS Code.
+If it says "Please tell me who you are", run git config --global user.name "Your Name" and git config --global user.email "you@example.com", then commit again.
+If a browser window opens, sign in to GitHub. If the terminal asks for a password, use a personal access token with repository access.
+
+4. Check GitHub. Refresh your repository page. You should see src, public, package.json and ai-chats, but not node_modules.
+
+5. Deploy. On vercel.com, sign in with GitHub, choose Add New → Project, import filesure-search and click Deploy.
+
+After that, send me the live link or a screenshot. Once your chat exports are in ai-chats, upload them with:
+
+bash
+git add ai-chats
+git commit -m "Add AI chats"
+git push
+
+PS C:\Users\admin\Downloads\filesure-search\filesure-search> npm install
+
+up to date, audited 71 packages in 3s
+
+15 packages are looking for funding
+  run npm fund for details
+
+found 0 vulnerabilities
+PS C:\Users\admin\Downloads\filesure-search\filesure-search> npm test
+
+filesure-search@0.0.0 test
+vitest run
+
+ RUN  v5.1.2 C:/Users/admin/Downloads/filesure-search/filesure-search
+
+ ✓ src/lib/search.test.ts (8 tests) 18ms
+   ✓ typo 9ms
+   ✓ word order 1ms
+   ✓ half typed 1ms
+   ✓ old name 1ms
+   ✓ number 1ms
+   ✓ partial number 0ms
+   ✓ nonsense 1ms
+   ✓ India is kept 1ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  00:46:10
+   Duration  622ms (transform 55%, import 33%, tests 8%, worker 5%)
+
+PS C:\Users\admin\Downloads\filesure-search\filesure-search> npm run build
+
+filesure-search@0.0.0 build
+tsc -b && vite build
+
+vite v8.4.6 building client environment for production...
+✓ 24 modules transformed.
+computing gzip size...
+dist/index.html                   0.39 kB │ gzip:  0.26 kB
+dist/assets/index-LcqPt8HU.css   15.67 kB │ gzip:  4.03 kB
+dist/assets/index-CiEglmPL.js   260.41 kB │ gzip: 82.46 kB
+
+✓ built in 513ms
+PS C:\Users\admin\Downloads\filesure-search\filesure-search> git init
+git : The term 'git' is not recognized as the name of a cmdlet, function, 
+script file, or operable program. Check the spelling of the name, or if a path 
+was included, verify that the path is correct and try again.
+At line:1 char:1
++ git init
++ ~~~
+    + CategoryInfo          : ObjectNotFound: (git:String) [], CommandNotFoundE 
+   xception
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS C:\Users\admin\Downloads\filesure-search\filesure-search> 
+it says this in vs code
+
+Checking the current local time.
+
+Good news: the install, all 8 tests and the build passed. You only need to install Git.
+
+Download Git for Windows from git-scm.com/download/win and run the installer. The default options are fine.
+Close VS Code completely and open it again, so it can find Git.
+Open the terminal in the same filesure-search folder and check:
+powershell
+git --version
+
+If it prints a version number, continue.
+
+Tell Git who you are (once only), using your GitHub email:
+powershell
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+Push the project, one line at a time, replacing YOUR_USERNAME:
+powershell
+git init
+git add .
+git commit -m "Company search"
+git branch -M main
+git remote add origin https://github.com/YOUR_USERNAME/filesure-search.git
+git push -u origin main
+
+A browser window should open for GitHub sign-in; approve it. Warnings about "LF will be replaced by CRLF" are harmless.
+
+If git --version still fails after reopening VS Code, restart your computer and try again.
+
+PS C:\Users\admin\Downloads\filesure-search\filesure-search> git --version
+git : The term 'git' is not recognized as the name of a cmdlet, function, 
+script file, or operable program. Check the spelling of the name, or if a path 
+was included, verify that the path is correct and try again.
+At line:1 char:1
++ git --version
++ ~~~
+    + CategoryInfo          : ObjectNotFound: (git:String) [], CommandNotFoundE 
+   xception
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS C:\Users\admin\Downloads\filesure-search\filesure-search>
+
+Windows still can't find Git. First check whether it's installed, by pasting this into the terminal:
+
+powershell
+& "C:\Program Files\Git\cmd\git.exe" --version
+
+If it prints a version, Git is installed but the terminal can't see it. Run this, then git --version again:
+
+powershell
+$env:Path += ";C:\Program Files\Git\cmd"
+
+If it shows an error, it probably isn't installed there. Run:
+
+powershell
+winget install --id Git.Git -e --source winget
+
+Accept any prompts, then close all VS Code windows, reopen your folder and run git --version.
+
+Once you see a version number, continue from the git config step.
+
+If it still fails after 10 minutes, don't lose more time on it. Install GitHub Desktop from desktop.github.com, sign in, then:
+
+Choose File → Add local repository and select your filesure-search folder.
+Click the create a repository link it offers, then Create repository.
+Click Publish repository, untick Keep this code private, and publish. If it says the name already exists, delete the empty repository you made on GitHub and publish again.
+
+GitHub Desktop leaves out node_modules too, because your project's .gitignore excludes it.
+
+PS C:\Users\admin\Downloads\filesure-search\filesure-search> git --version
+git : The term 'git' is not recognized as the name of a cmdlet, function, 
+script file, or operable program. Check the spelling of the name, or if a path 
+was included, verify that the path is correct and try again.
+At line:1 char:1
++ git --version
++ ~~~
+    + CategoryInfo          : ObjectNotFound: (git:String) [], CommandNotFoundE 
+   xception
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS C:\Users\admin\Downloads\filesure-search\filesure-search> & "C:\Program Files\Git\cmd\git.exe" --version
+& : The term 'C:\Program Files\Git\cmd\git.exe' is not recognized as the name 
+of a cmdlet, function, script file, or operable program. Check the spelling of 
+the name, or if a path was included, verify that the path is correct and try 
+again.
+At line:1 char:3
++ & "C:\Program Files\Git\cmd\git.exe" --version
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Program Files\Git\cmd\git.exe 
+   :String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS C:\Users\admin\Downloads\filesure-search\filesure-search> $env:Path += ";C:\Program Files\Git\cmd"
+PS C:\Users\admin\Downloads\filesure-search\filesure-search> $env:Path += ";C:\Program Files\Git\cmd"
+PS C:\Users\admin\Downloads\filesure-search\filesure-search> winget install --id Git.Git -e --source winget
+Found Git [Git.Git] Version 2.56.1.2
+This application is licensed to you by its owner.
+Microsoft is not responsible for, nor does it grant any licenses to, third-party packages.
+Downloading https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2/Git-2.56.1.2-64-bit.exe
+  ██████████████████████████████  71.7 MB / 71.7 MB
+Successfully verified installer hash
+Starting package install...
+The installer will request to run as administrator. Expect a prompt.
+Successfully installed
+PS C:\Users\admin\Downloads\filesure-search\filesure-search>
+
+Git is installed now. The terminal you have open just can't see it yet.
+
+Close every VS Code window, then reopen your filesure-search folder.
+Open a new terminal and run:
+powershell
+git --version
+
+It should show version 2.56.1. If it still says "not recognized", restart your computer.
+
+Set your details (once only):
+powershell
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+Push the project, one line at a time, with your GitHub username in the URL:
+powershell
+git init
+git add .
+git commit -m "Company search"
+git branch -M main
+git remote add origin https://github.com/YOUR_USERNAME/filesure-search.git
+git push -u origin main
+
+Sign in to GitHub in the browser window if it appears. When the push finishes, refresh your repository page; you should see your files there.
+
+PS C:\Users\admin\Downloads\filesure-search\filesure-search> ^C PS C:\Users\admin\Downloads\filesure-search\filesure-search> git --version git version 2.56.1.windows.2 PS C:\Users\admin\Downloads\filesure-search\filesure-search> git config
+Pasted · 72 lines
+
+is it done
+
+Checking the author email on the last commits.
+
+The GitHub part is done. Your code and both chat files are pushed. The project still needs to be deployed, recorded and submitted.
+
+Small fix first: your Git email says gmai.com instead of gmail.com. If that's a typo, run:
+
+powershell
+git config --global user.email "shaikayisha2005@gmail.com"
+git commit --amend --reset-author --no-edit
+git push --force-with-lease
+
+Then deploy:
+
+Go to vercel.com and sign in with GitHub.
+Choose Add New → Project, then import filesure-search.
+Leave the settings as they are (it should detect Vite) and click Deploy.
+Open the live link in a private window and on your phone. Try manthn logistcs, everline foods, 100137, asdfgh and a filter on its own.
+
+Still to do today, before 11:59 pm:
+
+[ ] Deploy and test the live link
+[ ] Record the video, with camera and screen (5–10 minutes)
+[ ] Export this chat again, replace the old file, check that your messages appear in full, then git add ai-chats, git commit -m "Update chats" and git push
+[ ] Submit the live link, repository link, chat share links and video on Send your work
+
+Send me the live link or a phone screenshot once it's up, and we can check the design before you record.
+
+how do i fix it?
+
+If you mean the email typo (gmai.com), open the VS Code terminal in your filesure-search folder and run these one at a time:
+
+powershell
+git config --global user.email "shaikayisha2005@gmail.com"
+git commit --amend --reset-author --no-edit
+git push --force-with-lease
+
+The first line corrects your email, the second applies it to your commit, and the third updates GitHub. To check it worked, run:
+
+powershell
+git log -1 --format="%ae"
+
+It should show shaikayisha2005@gmail.com. If that isn't your address, use your real GitHub email in the first command.
+
+This fix is optional for the site to work, so don't let it delay deploying. If you meant a different problem, paste the error or a screenshot.
+
+branch 'main' set up to track 'origin/main'.
+PS C:\Users\admin\Downloads\filesure-search\filesure-search> git log -1 --format="%ae"\Users\admin\Downloads\filesure-search\filesure-search> 
+shaikayisha2005@gmai.com
+PS C:\Users\admin\Downloads\filesure-search\filesure-search> 
+it says this
+
+That shows the old email, so the change hasn't been applied yet. Paste these one line at a time, pressing Enter after each:
+
+powershell
+git config --global user.email "shaikayisha2005@gmail.com"
+powershell
+git commit --amend --reset-author --no-edit
+powershell
+git push --force-with-lease
+
+Then check:
+
+powershell
+git log -1 --format="%ae"
+
+It should now show shaikayisha2005@gmail.com. The first command prints nothing when it works, which is normal.
+
+Once that's done, move on to deploying on Vercel.
+
+how do i do that
+
+To deploy on Vercel:
+
+Open vercel.com/new.
+Choose Continue with GitHub, sign in and approve. If asked for a plan, pick Hobby (free).
+Find filesure-search in the list and click Import. If it isn't there, click Adjust GitHub App Permissions (or Add GitHub Account) and give Vercel access to that repository.
+Check that the preset says Vite, leave everything else unchanged, and click Deploy.
+When it finishes, click Continue to Dashboard and copy the address under Domains. That's your live link.
+Open it in a private window to confirm it loads without signing in.
+
+If you meant the email fix, click in the VS Code terminal, paste the first command and press Enter, then do the same for the next two. It's optional, so skip it if you're short of time.
+
+Click the black GitHub button.
+
+In the window that opens, sign in as ayisha-10 and click Authorize.
+If asked to install Vercel on GitHub, choose Only select repositories, pick filesure-search, then click Install.
+When your repository appears in the list, click Import next to it.
+Check that the preset says Vite, then click Deploy.
+
+Or paste this into the top box and click Deploy, but that route may make a copy of your repository, so use the GitHub button if you can:
+
+https://github.com/ayisha-10/filesure-search
+
+Once it says the deployment succeeded, send me the live link or a screenshot.
+
+This screen would make a copy of your repository, which you don't need. It appears when the URL is pasted into the top box.
+
+Go back to vercel.com/new. Don't paste anything into the top box.
+Click the black GitHub button under "Select a Git provider".
+Sign in and authorize if asked. When asked to install, choose Only select repositories, select filesure-search and click Install.
+Click Import next to filesure-search.
+Check that the preset says Vite, then click Deploy.
+
+If you don't see your repository after connecting, click Adjust GitHub App Permissions and add filesure-search.
+
+tell me clearly what should i do
+
+Click the black Install button in the middle of the page.
+
+A GitHub window opens. Choose your account, ayisha-10, and enter your password if asked.
+Select Only select repositories.
+Open Select repositories and choose filesure-search.
+Click the green Install button.
+Back on Vercel, click Import next to filesure-search.
+Click Deploy and wait for the success screen.
+
+If no window opens, check the right end of the address bar for a blocked pop-up and allow it.
+
+Your laptop battery also looks low, so plug in the charger.
+
+is it done>
+
+Checking that the deployment is live and finding its public link.
+
+Yes, your site is live, and it shows all 600 companies. The whole submission isn't finished yet.
+
+Get the right link: click Continue to Project, then copy the short address under Domains (ending in .vercel.app). Open it in a private window and on your phone to check that it loads without a login.
+
+Test these:
+
+manthn logistcs (typo)
+everline foods (old name)
+100137 (partial number)
+asdfgh (no results)
+One state filter with an empty search box
+
+Then, before 11:59 pm tonight:
+
+Record the 5–10 minute video with camera and screen. Show the searches above, explain how they work, and mention the papa-parse mistake and how it was caught.
+Export your chats again, replace the old files in ai-chats, and check that your messages appear in full. Then run:
+powershell
+git add ai-chats
+git commit -m "Update chats"
+git push
+Submit the live link, https://github.com/ayisha-10/filesure-search, your chat share links and the video on Send your work.
+
+It's late, so get some sleep and record when you're fresh.
+
+It looks clean and works well for a first view. The names, status colours, company numbers and details are easy to read.
+
+The vertical line after "Company search" is probably just a text cursor. If it stays after a refresh, press F7 to turn off Chrome's caret browsing, and make sure it's gone before recording.
+
+Now type these into the search box:
+
+Search	What you should see
+manthn logistcs	Manthan Logistics companies
+everline foods	Quillon Agro India, with "Formerly: Everline Foods Pvt Ltd"
+100137	Bluepeak Infra India
+asdfgh	"No companies found"
+
+Then open the live link on your phone and check that nothing is cut off or needs sideways scrolling.
+
+If all of that works, stop changing the code and move on to the video. Send me a screenshot of anything that looks wrong.
